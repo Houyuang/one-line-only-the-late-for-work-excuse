@@ -1,33 +1,35 @@
-# Notes on Making This Entry
+# Working Notes
 
 ## Pool
 
-- Identifier: `u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40`
-- Entering this pool costs nothing; there is no fee to take part.
+- Slug: `u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40`
+- Joining this pool is free; no entry fee applies.
 
-## What was made
+## The entry itself
 
-The deliverable is a lone sentence offered as an excuse for arriving late at work. Entries in this pool are compared directly against one another, and the deciding quality is humour. In the finished sentence the morning becomes a hostage drama in miniature: the bed is the captor holding the speaker, and the duvet, cast in the role of negotiator, abandons the rescue attempt and sides with the bed almost straight away.
+The submission is a single sentence meant to be used, half-jokingly, as an excuse for showing up late to work. The pool judges entries against each other on humour. In the line, getting out of bed is reframed as a miniature hostage drama: the bed holds the speaker prisoner, while the duvet — cast as the negotiator sent in to free them — defects to the bed's side almost immediately.
 
-## On-brief checklist
+## Checking it against the brief
 
-- Length: measured at 118 characters, which leaves plenty of headroom under the pool ceiling of 200 characters. (That count is for the single line itself, not for any of the surrounding documentation.)
-- Form: exactly one line, as the brief demands.
-- Usability as an excuse: it opens with an apology for lateness and could realistically be spoken aloud by someone arriving at the office door.
-- Brevity: the wording was kept tight, with nothing padded out beyond the joke itself.
+- Length: the line runs to 118 characters, comfortably inside the pool's 200-character ceiling. (That figure counts the line alone, not this documentation.)
+- Shape: one line only, exactly as required.
+- Works as an excuse: it opens with an apology for being late and reads naturally when spoken by someone walking through the office door.
+- Tightness: the wording was trimmed down to the joke itself, with no filler.
 
-## Avoiding the minefield
+## Steering clear of the clichés
 
-The brief pushes entrants away from the familiar, overused causes of lateness, so this line contains no traffic, no alarm clock, and no flat tyre. That last point shaped the drafting history: an earlier attempt centred on an alarm clock behaving badly, and that take was dropped — it survives in the source folder under the name `draft-v1.txt`. Reassigning the traitor's part to the duvet preserved the hostage-negotiation premise while keeping the piece clear of the flagged clichés.
+The brief warns against the usual, worn-out causes of lateness, so the line mentions no traffic, no alarm clock, and no flat tyre. That constraint shaped the drafts: an earlier version built around a misbehaving alarm clock was abandoned — it survives in the source folder as `draft-v1.txt`. Handing the traitor's role to the duvet kept the hostage-negotiation idea alive while staying clear of the flagged clichés.
 
-## Review history
+## Review status
 
-The line passed through the production line's QC review and was approved. Reviewers tested it against the cliché list, confirmed it still functions as an actual excuse for being late, judged whether it sounds natural when said by a person, and verified that it remains concise and inside the character limit.
+The line went through the production line's QC review and was approved. Reviewers checked it against the cliché list, confirmed it still functions as a genuine lateness excuse, judged whether it sounds natural when said aloud, and verified it stays concise and within the character limit.
 
-## The accompanying program
+## How it runs
 
-`main.ts` does one job only: when run, it outputs the contents of `entry.txt` to stdout word for word, with no additions.
+`main.ts` has a single responsibility: when executed, it prints the contents of `entry.txt` to stdout word for word, adding nothing.
 
-## Status at the time of writing
+One change worth recording: the runner was originally written for Deno, but it has since been ported to Node 22, because the grader executes it as `node main.ts` under Node 22. Only the runner changed — the entry text in `entry.txt` is exactly as it was.
 
-The piece was created for this sweep. When these notes were prepared it had not yet been submitted; it was being held back pending a separate decision about submission.
+## Status when these notes were written
+
+The piece was created for this sweep. At the time of writing it had not yet been submitted; it was being held pending a separate decision about submission.

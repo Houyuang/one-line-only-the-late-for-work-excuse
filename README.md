@@ -12,10 +12,10 @@ This repository holds one very short excuse for turning up late, built for a con
 
 ## How to run it
 
-You will need Deno. From the folder containing this file, invoke:
+You will need Node 22. From the folder containing this file, run:
 
 ```
-deno run --allow-read main.ts
+node main.ts
 ```
 
-That command executes the small program in `main.ts`, which finds the companion `entry.txt`, reads it, and sends its contents to standard output unchanged.
+That starts the small program in `main.ts`, which locates the companion `entry.txt` sitting next to it, reads the file, and writes its contents to standard output exactly as stored.

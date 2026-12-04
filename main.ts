@@ -1,36 +1,34 @@
-// Prints this entry exactly as it is stored on disk.
+// Node 22 runner for this one-line entry. (Runtime: Node.js 22, standard library only.)
 //
-// The excuse itself lives in a plain text file placed beside this
-// script. Keeping the wording there, rather than embedding it in
-// code, means the output can never drift away from the submitted
-// text: whatever bytes the file holds are what the reader sees.
+// The excuse text is not stored in this file. It sits in `entry.txt`,
+// in the same directory as this script, and this program's only job
+// is to copy that file to standard output exactly as it stands —
+// no trimming, no re-encoding, no trailing newline added.
 
-const ENTRY_FILE_NAME = "entry.txt";
+import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-// Turn the location of this module into the location of its neighbour.
-function neighbouringEntryUrl(): URL {
-  return new URL(`./${ENTRY_FILE_NAME}`, import.meta.url);
+const ENTRY_NAME = "entry.txt";
+
+// Anchor the lookup to this script's own directory, so the entry is
+// found no matter which folder the process was launched from.
+function entryPath() {
+  const scriptDir = dirname(fileURLToPath(import.meta.url));
+  return join(scriptDir, ENTRY_NAME);
 }
 
-// Fetch the raw bytes so nothing gets re-encoded or trimmed on the way out.
-async function readEntryBytes(): Promise<Uint8Array> {
-  const location = neighbouringEntryUrl();
-  return await Deno.readFile(location);
-}
-
-async function run(): Promise<void> {
-  let payload: Uint8Array;
+async function main() {
+  let contents;
   try {
-    payload = await readEntryBytes();
-  } catch (problem) {
-    const detail = problem instanceof Error ? problem.message : String(problem);
-    console.error(`could not read the entry file ${ENTRY_FILE_NAME} (${detail}); nothing was printed, exiting with status 1`);
-    Deno.exit(1);
+    // Read as a Buffer so the bytes pass through untouched.
+    contents = await readFile(entryPath());
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : String(err);
+    console.error(`failed to read ${ENTRY_NAME}: ${reason}`);
+    process.exit(1);
   }
-  // Write the bytes untouched; no extra newline is added by this program.
-  await Deno.stdout.write(payload);
+  process.stdout.write(contents);
 }
 
-if (import.meta.main) {
-  await run();
-}
+await main();
